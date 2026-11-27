@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2027年夏の予定</title>
+    <style>
+      @font-face {
+        font-family: "Noto Sans JP";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("vendor/fonts/noto-sans-jp-latin-400.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Noto Sans JP";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("vendor/fonts/noto-sans-jp-latin-700.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Noto Sans JP";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("vendor/fonts/noto-sans-jp-400.woff2") format("woff2");
+        unicode-range: U+3000-30FF, U+31F0-31FF, U+4E00-9FFF, U+FF00-FFEF;
+      }
+      @font-face {
+        font-family: "Noto Sans JP";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("vendor/fonts/noto-sans-jp-700.woff2") format("woff2");
+        unicode-range: U+3000-30FF, U+31F0-31FF, U+4E00-9FFF, U+FF00-FFEF;
+      }
+
+      :root {
+        --ink: #1c1f24;
+        --sub: #3e4853;
+        --muted: #5c6772;
+        --line: #dfe3e8;
+        --paper: #ffffff;
+        --slide: #f4f6f8;
+        --blue: #1d5fd0;
+        --blue-soft: #e7f0fc;
+        --red: #c62828;
+        --red-soft: #f8dede;
+        --red-ink: #8d2424;
+        --gray-fill: #e4e8ee;
+        --track: #e6e9ee;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        background: #d5d8de;
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+        font-weight: 400;
+      }
+
+      main {
+        padding: 18px 0 28px;
+      }
+
+      .slot {
+        width: 1440px;
+        height: 810px;
+        margin: 0 auto 18px;
+      }
+
+      .slide {
+        width: 1440px;
+        height: 810px;
+        padding: 26px 32px 18px;
+        background: var(--slide);
+        transform-origin: top left;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        overflow: hidden;
+      }
+
+      .kicker {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 4px 0 0;
+        font-size: 28px;
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        margin: 6px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--sub);
+      }
+
+      .stage {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 348px;
+        gap: 14px;
+      }
+
+      .panel {
+        min-width: 0;
+        min-height: 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 14px 12px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .aside {
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 14px 10px;
+        min-height: 0;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 15px;
+        line-height: 1.35;
+      }
+
+      .card p, .card li {
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--ink);
+        word-break: keep-all;
+      }
+
+      .card p { margin: 0 0 6px; }
+      .card ul { margin: 0; padding: 0 0 0 1.15em; }
+      .card li { margin: 0 0 5px; }
+      .card li:last-child { margin-bottom: 0; }
+      .card strong { font-weight: 700; }
+
+      .months {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        align-items: stretch;
+      }
+
+      .month {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 10px 8px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .month h2 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+
+      .month .cap {
+        margin: 2px 0 8px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
+        min-height: 17px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-auto-rows: 42px;
+        align-content: start;
+        gap: 4px;
+      }
+
+      .dow, .day {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .dow {
+        height: 18px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .dow.sun { color: var(--red); }
+      .dow.sat { color: var(--blue); }
+
+      .day {
+        height: 42px;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .day.sun { color: var(--red); }
+      .day.sat { color: var(--blue); }
+      .day.blank { visibility: hidden; }
+
+      .day.oki,
+      .day.fuji,
+      .day.buf,
+      .day.wk,
+      .day.dead {
+        font-weight: 700;
+      }
+      .day.oki { background: var(--blue); color: #fff; }
+      .day.fuji { background: var(--red); color: #fff; }
+      .day.buf { background: var(--red-soft); color: var(--red-ink); }
+      .day.wk { background: var(--gray-fill); color: var(--ink); }
+      .day.dead {
+        color: var(--sub);
+        box-shadow: inset 0 0 0 1.5px #8b949e;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--sub);
+      }
+      .legend span { display: inline-flex; align-items: center; gap: 6px; }
+      .sw {
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        display: inline-block;
+      }
+      .sw.oki { background: var(--blue); }
+      .sw.fuji { background: var(--red); }
+      .sw.buf { background: var(--red-soft); box-shadow: inset 0 0 0 1px #e3b4b4; }
+      .sw.wk { background: var(--gray-fill); box-shadow: inset 0 0 0 1px #cfd5dd; }
+      .sw.dead { box-shadow: inset 0 0 0 1.5px #8b949e; }
+      .sw.go { background: var(--blue); }
+      .sw.base { background: #2a2e33; }
+      .sw.swap { background: #5b8def; }
+      .sw.hold { background: #9aa3af; }
+      .sw.no { background: var(--red); }
+
+      .chart { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0; }
+      .brow {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr) 78px 58px;
+        align-items: center;
+        gap: 8px;
+        min-height: 0;
+      }
+      .bname { font-size: 14px; font-weight: 700; }
+      .btrack { height: 18px; background: var(--track); border-radius: 2px; }
+      .bbar { height: 100%; border-radius: 2px; }
+      .bbar.go { background: var(--blue); }
+      .bbar.swap { background: #5b8def; }
+      .bbar.base { background: #2a2e33; }
+      .bbar.hold { background: #9aa3af; }
+      .bbar.no { background: var(--red); }
+      .bmeta, .btag {
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .btag { font-weight: 700; text-align: left; }
+      .btag.go { color: var(--blue); }
+      .btag.swap { color: #2d62b8; }
+      .btag.base { color: #2a2e33; }
+      .btag.hold { color: #5c6772; }
+      .btag.no { color: var(--red); }
+      .note {
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      col.c-name { width: 168px; }
+      col.c-elev { width: 72px; }
+      col.c-one { width: 108px; }
+      col.c-with { width: 108px; }
+      col.c-eight { width: 112px; }
+      col.c-open { width: 132px; }
+      th, td {
+        padding: 7px 8px;
+        text-align: left;
+        font-size: 13.5px;
+        line-height: 1.35;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+      th {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--sub);
+        background: #eef1f4;
+        border-bottom: 1px solid #d5dae1;
+      }
+      th span, td .sub {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      td.fit { white-space: nowrap; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      td.name { font-weight: 700; }
+      tr.pick td { background: var(--blue-soft); }
+      tr.pick td.one { color: var(--blue); font-size: 15px; font-weight: 700; }
+      .badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 6px;
+        border-radius: 3px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        vertical-align: 1px;
+      }
+
+      .pricehead {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        margin-bottom: 8px;
+      }
+      .pricehead .big {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--blue);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+      .pricehead .big span {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      footer {
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      body.shot { background: var(--slide); }
+      body.shot main { padding: 0; }
+      body.shot .slot { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="slot">
+        <article class="slide" id="s1">
+          <header>
+            <div class="kicker"><span>1 / 4</span><span>同期8人 · 2027年夏</span></div>
+            <h1>結論：海の日が本命、お盆に富士山</h1>
+            <p class="lead">沖縄は7月17日（土）〜19日（月）。富士山は8月14日（土）泊・15日（日）下山。有給なしで、両方とも全員が動ける。</p>
+          </header>
+          <div class="stage">
+            <div class="panel" style="background: transparent; border: 0; padding: 0;">
+              <div class="months">
+                <section class="month">
+                  <h2>6月</h2>
+                  <p class="cap">祝日なし。前哨は土日の日帰り</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day blank"></span><span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day sat">5</span>
+                    <span class="day sun">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day sat">12</span>
+                    <span class="day sun">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day sat">19</span>
+                    <span class="day sun">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day sat">26</span>
+                    <span class="day sun">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span>
+                  </div>
+                </section>
+                <section class="month">
+                  <h2>7月</h2>
+                  <p class="cap">海の日。有給ゼロの3連休</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day sat">3</span>
+                    <span class="day sun">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day sat">10</span>
+                    <span class="day sun">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day sat oki">17</span>
+                    <span class="day sun oki">18</span><span class="day oki">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day sat">24</span>
+                    <span class="day sun">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day sat">31</span>
+                  </div>
+                </section>
+                <section class="month">
+                  <h2>8月</h2>
+                  <p class="cap">お盆の土日に富士。山の日は使わない</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day sun">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day sat">7</span>
+                    <span class="day sun">8</span><span class="day">9</span><span class="day">10</span><span class="day dead">11</span><span class="day">12</span><span class="day buf">13</span><span class="day sat fuji">14</span>
+                    <span class="day sun fuji">15</span><span class="day buf">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day sat">21</span>
+                    <span class="day sun">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day sat">28</span>
+                    <span class="day sun">29</span><span class="day">30</span><span class="day">31</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span>
+                  </div>
+                </section>
+              </div>
+              <div class="legend">
+                <span><i class="sw oki"></i>沖縄 7/17〜19</span>
+                <span><i class="sw fuji"></i>富士 8/14泊・15下山</span>
+                <span><i class="sw buf"></i>8/13・16 会社のお盆休みならバッファ</span>
+                <span><i class="sw dead"></i>山の日 8/11（水）連休にならない</span>
+              </div>
+            </div>
+            <aside class="aside">
+              <section class="card">
+                <h2>この置き方が合理的な理由</h2>
+                <ul>
+                  <li>沖縄は移動がある。<br>夏に有給ゼロの3連休は海の日だけ。<br>7/17（土）〜19（月）。</li>
+                  <li>富士は山小屋の1泊で足りる。<br>お盆の8/14（土）〜15（日）。</li>
+                  <li>8/13（金）と16（月）は、<br>会社のお盆休みなら悪天の予備日。<br>休みでなくても、登山は土日で終わる。</li>
+                  <li>山の日（8/11・水）は前後が平日。<br>有給がないと繋がらない。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>誰の制約に合わせたか</h2>
+                <ul>
+                  <li>社会人が中心。動けるのは土日。</li>
+                  <li>新入社員3名は有給なし。<br>うち2名は全国赴任。</li>
+                  <li>金曜の夜発は仕事のあと。<br>有給はいらない。</li>
+                  <li>本命は、土日と祝日だけで<br>成立する日だけにした。</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+          <footer>祝日は国立天文台「令和9年（2027）暦要項」。6月に祝日はない。お盆の本休は8/13（金）〜16（月）。富士山の開山は例年7月上旬〜9/10。</footer>
+        </article>
+      </div>
+
+      <div class="slot">
+        <article class="slide" id="s2">
+          <header>
+            <div class="kicker"><span>2 / 4</span><span>前哨 · 日帰り2回 · 関東発 · 夜発可</span></div>
+            <h1>前哨は赤岳と仙丈ヶ岳。低山は踏まない</h1>
+            <p class="lead">木曽駒ヶ岳と瑞牆山まで登れている。足すのは標高と岩場で、大山や高尾の慣らしはしない。</p>
+          </header>
+          <div class="stage">
+            <div class="panel">
+              <div class="chart">
+                <div class="brow"><div class="bname">富士山</div><div class="btrack"><div class="bbar base" style="width:100%"></div></div><div class="bmeta">3,776m</div><div class="btag base">本番</div></div>
+                <div class="brow"><div class="bname">北岳</div><div class="btrack"><div class="bbar swap" style="width:84.6%"></div></div><div class="bmeta">3,193m</div><div class="btag swap">入替</div></div>
+                <div class="brow"><div class="bname">仙丈ヶ岳</div><div class="btrack"><div class="bbar go" style="width:80.3%"></div></div><div class="bmeta">3,033m</div><div class="btag go">7/3</div></div>
+                <div class="brow"><div class="bname">甲斐駒ヶ岳</div><div class="btrack"><div class="bbar no" style="width:78.6%"></div></div><div class="bmeta">2,967m</div><div class="btag no">見送り</div></div>
+                <div class="brow"><div class="bname">木曽駒ヶ岳</div><div class="btrack"><div class="bbar base" style="width:78.3%"></div></div><div class="bmeta">2,956m</div><div class="btag base">実績</div></div>
+                <div class="brow"><div class="bname">赤岳</div><div class="btrack"><div class="bbar go" style="width:76.8%"></div></div><div class="bmeta">2,899m</div><div class="btag go">6/12</div></div>
+                <div class="brow"><div class="bname">金峰山</div><div class="btrack"><div class="bbar hold" style="width:68.8%"></div></div><div class="bmeta">2,599m</div><div class="btag hold">予備</div></div>
+                <div class="brow"><div class="bname">瑞牆山</div><div class="btrack"><div class="bbar base" style="width:59.1%"></div></div><div class="bmeta">2,230m</div><div class="btag base">実績</div></div>
+              </div>
+              <div class="legend">
+                <span><i class="sw go"></i>採用</span>
+                <span><i class="sw swap"></i>入れ替え可</span>
+                <span><i class="sw hold"></i>予備</span>
+                <span><i class="sw no"></i>見送り</span>
+                <span><i class="sw base"></i>本番・実績</span>
+              </div>
+              <p class="note">棒の長さは富士山 3,776m を 100% にした比率。赤岳と仙丈ヶ岳は、木曽駒ヶ岳と同じ標高帯に入る。</p>
+            </div>
+            <aside class="aside">
+              <section class="card">
+                <h2>採用する2本</h2>
+                <ul>
+                  <li><strong>6/12（土）赤岳 2,899m。</strong><br>美濃戸往復。登り約4時間40分。<br>中央線で集まれる。残雪なら6/26。</li>
+                  <li><strong>7/3（土）仙丈ヶ岳 3,033m。</strong><br>北沢峠から往復約7.6時間。<br>成否は戸台口のバス次第。<br>2026年は広河原側が不通。<br>伊那側で組む。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>入れ替えと予備</h2>
+                <ul>
+                  <li><strong>北岳 3,193m</strong>は仙丈と入替可。<br>広河原から約8時間15分。<br>バスは例年6月下旬から。</li>
+                  <li><strong>金峰山 2,599m</strong>は赤岳の予備。<br>残雪や悪天の日に使う。<br>瑞牆の隣で、夜発で日帰りしやすい。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>見送り</h2>
+                <ul>
+                  <li>甲斐駒ヶ岳は標高が近くても、<br>前哨にするには重い。</li>
+                  <li>大山・高尾は負荷が足りない。<br>木曽駒まで登れているため。</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+          <footer>コースタイムは休憩を含まない目安。赤岳の登りは美濃戸口の標準タイム。仙丈ヶ岳は長野県グレーディングの北沢峠往復7.6時間。北岳は広河原の草すべり往復。</footer>
+        </article>
+      </div>
+
+      <div class="slot">
+        <article class="slide" id="s3">
+          <header>
+            <div class="kicker"><span>3 / 4</span><span>吉田ルート · 8人 · 8/14（土）泊</span></div>
+            <h1>山小屋は本八合目トモエ館。一人15,500円</h1>
+            <p class="lead">土曜・1泊2食の一人あたり。通行料4,000円は別。金額は2026年の公式で、2027年は予約開始時に確定する。</p>
+          </header>
+          <div class="stage">
+            <div class="panel" style="padding: 10px 10px 8px;">
+              <table>
+                <colgroup>
+                  <col class="c-name" />
+                  <col class="c-elev" />
+                  <col class="c-one" />
+                  <col class="c-with" />
+                  <col class="c-eight" />
+                  <col class="c-open" />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>小屋</th>
+                    <th class="num">標高</th>
+                    <th class="num">一人あたり<span>土曜・宿泊・円</span></th>
+                    <th class="num">通行料込み<span>円 / 人</span></th>
+                    <th class="num">8人分<span>宿泊・円</span></th>
+                    <th>予約開始<span>2026年の実績</span></th>
+                    <th>設備</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="name">七合目トモエ館</td>
+                    <td class="num">2,740m</td>
+                    <td class="num">14,000</td>
+                    <td class="num">18,000</td>
+                    <td class="num">112,000</td>
+                    <td>5/11 0:00</td>
+                    <td class="fit">全室個室。翌朝が長い</td>
+                  </tr>
+                  <tr>
+                    <td class="name">富士山ホテル</td>
+                    <td class="num">3,400m</td>
+                    <td class="num">14,500</td>
+                    <td class="num">18,500</td>
+                    <td class="num">116,000</td>
+                    <td>5/10頃<span class="sub">団体は2/1</span></td>
+                    <td class="fit">大部屋。定員に余裕</td>
+                  </tr>
+                  <tr class="pick">
+                    <td class="name">本八合目トモエ館<span class="badge">推奨</span></td>
+                    <td class="num">3,400m</td>
+                    <td class="num one">15,500</td>
+                    <td class="num">19,500</td>
+                    <td class="num">124,000</td>
+                    <td>5/11 0:00</td>
+                    <td class="fit">全室個室。山頂まで1.5時間</td>
+                  </tr>
+                  <tr>
+                    <td class="name">御来光館</td>
+                    <td class="num">3,450m</td>
+                    <td class="num">16,000</td>
+                    <td class="num">20,000</td>
+                    <td class="num">128,000</td>
+                    <td>5/11 12:00</td>
+                    <td class="fit">相部屋。山頂に一番近い</td>
+                  </tr>
+                  <tr>
+                    <td class="name">太子舘</td>
+                    <td class="num">3,100m</td>
+                    <td class="num">16,500</td>
+                    <td class="num">20,500</td>
+                    <td class="num">132,000</td>
+                    <td>5/11〜14</td>
+                    <td class="fit">仕切り付き。取消は申込時5%</td>
+                  </tr>
+                  <tr>
+                    <td class="name">蓬莱館</td>
+                    <td class="num">3,150m</td>
+                    <td class="num">17,000</td>
+                    <td class="num">21,000</td>
+                    <td class="num">136,000</td>
+                    <td>5/12 9:00</td>
+                    <td class="fit">ドミトリー。窓付は18,000円</td>
+                  </tr>
+                  <tr>
+                    <td class="name">元祖室</td>
+                    <td class="num">3,250m</td>
+                    <td class="num">17,000</td>
+                    <td class="num">21,000</td>
+                    <td class="num">136,000</td>
+                    <td>5/16 10:00</td>
+                    <td class="fit">相部屋。取消は申込時5%</td>
+                  </tr>
+                  <tr>
+                    <td class="name">白雲荘</td>
+                    <td class="num">3,200m</td>
+                    <td class="num">17,600</td>
+                    <td class="num">21,600</td>
+                    <td class="num">140,800</td>
+                    <td>5/1 9:30</td>
+                    <td class="fit">カーテン付き。開始が一番早い</td>
+                  </tr>
+                  <tr>
+                    <td class="name">東洋館</td>
+                    <td class="num">3,000m</td>
+                    <td class="num">18,700</td>
+                    <td class="num">22,700</td>
+                    <td class="num">149,600</td>
+                    <td>5月中旬<span class="sub">2027年の案内</span></td>
+                    <td class="fit">4人個室。室料を4人で割る</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="aside">
+              <section class="card">
+                <h2>第一候補</h2>
+                <div class="pricehead">
+                  <div class="big">15,500円<span>一人あたり · 宿泊</span></div>
+                  <div class="big">19,500円<span>通行料込み</span></div>
+                </div>
+                <ul>
+                  <li>8人の宿泊は124,000円。<br>通行料込みは156,000円。</li>
+                  <li>全室個室で、相部屋の<br>上位小屋より安い。</li>
+                  <li>5/11 0:00に4人室を2つ。<br>10日前のカード決済で<br>一人1,000円引き。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>取れなかったとき</h2>
+                <ul>
+                  <li><strong>東洋館</strong> 一人18,700円。<br>4人個室が2室。開始は5月中旬。<br>3人以下でも室料は同じ。</li>
+                  <li><strong>白雲荘</strong> 一人17,600円。<br>相部屋。開始は5/1で一番早い。<br>8人分を先に取れる。</li>
+                  <li><strong>七合目トモエ館</strong> 一人14,000円。<br>個室だが標高が低い。<br>翌朝の登りが長い。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>共通の前提</h2>
+                <ul>
+                  <li>風呂も洗面もない。<br>個室でも防音は街の宿と違う。</li>
+                  <li>山小屋の予約と、<br>通行料の予約は別。</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+          <footer>料金は各小屋の2026年公式。土曜・1泊2食・税込。御来光館は曜日による差がない。東洋館の一人あたりは4人個室を定員どおり割った額。予約開始日は2026年の実績で、東洋館だけ2027年5月中旬と公式にある。</footer>
+        </article>
+      </div>
+
+      <div class="slot">
+        <article class="slide" id="s4">
+          <header>
+            <div class="kicker"><span>4 / 4</span><span>未決 · 今日話す</span></div>
+            <h1>追加で話したいこと：年末のエアビと、2月のスノボ</h1>
+            <p class="lead">どちらもまだ決めない。有給なしで動ける日だけ置いた。エアビは年末まで約4週間。</p>
+          </header>
+          <div class="stage">
+            <div class="panel" style="background: transparent; border: 0; padding: 0;">
+              <div class="months">
+                <section class="month">
+                  <h2>2026年12月</h2>
+                  <p class="cap">連休にならない。26〜27が土日</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day blank"></span><span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day sat">5</span>
+                    <span class="day sun">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day sat">12</span>
+                    <span class="day sun">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day sat">19</span>
+                    <span class="day sun">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day sat wk">26</span>
+                    <span class="day sun wk">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span><span class="day">31</span><span class="day blank"></span><span class="day blank"></span>
+                  </div>
+                </section>
+                <section class="month">
+                  <h2>2027年1月</h2>
+                  <p class="cap">有給ゼロの3連休が2回ある</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day oki">1</span><span class="day sat oki">2</span>
+                    <span class="day sun oki">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day sat oki">9</span>
+                    <span class="day sun oki">10</span><span class="day oki">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day sat">16</span>
+                    <span class="day sun">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day sat">23</span>
+                    <span class="day sun">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day sat">30</span>
+                    <span class="day sun">31</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span>
+                  </div>
+                </section>
+                <section class="month">
+                  <h2>2027年2月</h2>
+                  <p class="cap">祝日は木と火。土日とつながらない</p>
+                  <div class="grid">
+                    <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
+                    <span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day sat">6</span>
+                    <span class="day sun">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day dead">11</span><span class="day">12</span><span class="day sat">13</span>
+                    <span class="day sun">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day sat">20</span>
+                    <span class="day sun">21</span><span class="day">22</span><span class="day dead">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day sat">27</span>
+                    <span class="day sun">28</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span>
+                  </div>
+                </section>
+              </div>
+              <div class="legend">
+                <span><i class="sw oki"></i>3連休 1/1〜3、1/9〜11</span>
+                <span><i class="sw wk"></i>土日のみ 12/26〜27</span>
+                <span><i class="sw dead"></i>2/11 建国記念の日、2/23 天皇誕生日</span>
+              </div>
+            </div>
+            <aside class="aside">
+              <section class="card">
+                <h2>年末のエアビ</h2>
+                <ul>
+                  <li><strong>12/26〜27</strong>は土日だけ。<br>連休ではない。</li>
+                  <li><strong>1/1〜3</strong>は有給ゼロの3連休。<br>正月で宿が高い。</li>
+                  <li><strong>1/9〜11</strong>は成人の日。<br>3つの中でいちばん組みやすい。</li>
+                  <li>決めること：日程、エリア、<br>一人予算、予約する人、人数。</li>
+                </ul>
+              </section>
+              <section class="card">
+                <h2>2月のスノボ</h2>
+                <ul>
+                  <li>2/11（木）も2/23（火）も、<br>土日と1日空く。</li>
+                  <li>有給なしなら金の夜発で、<br>日曜帰りの1泊になる。</li>
+                  <li>候補の週末は<br>2/6、2/13、2/20、2/27。</li>
+                  <li>決めること：ゲレンデ、レベル、予算。<br>話の種は苗場、志賀、野沢温泉。</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+          <footer>12月は2026年、1月と2月は2027年。祝日は国立天文台の暦要項。ゲレンデも宿も未決で、このページは候補日の整理。</footer>
+        </article>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var only = new URLSearchParams(location.search).get("slide");
+        var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+        if (only) {
+          slots.forEach(function (slot, i) {
+            if (String(i + 1) !== only) slot.remove();
+          });
+          document.body.classList.add("shot");
+          return;
+        }
+        function fit() {
+          var pad = 24;
+          var scale = Math.min((window.innerWidth - pad) / 1440, (window.innerHeight - pad) / 810);
+          scale = Math.max(0.55, Math.min(scale, 1.35));
+          document.querySelectorAll(".slot").forEach(function (slot) {
+            var slide = slot.querySelector(".slide");
+            slide.style.transform = "scale(" + scale + ")";
+            slot.style.width = 1440 * scale + "px";
+            slot.style.height = 810 * scale + "px";
+          });
+        }
+        fit();
+        window.addEventListener("resize", fit);
+      })();
+    </script>
+  </body>
+</html>
