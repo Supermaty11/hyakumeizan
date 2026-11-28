@@ -7,9 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="vendor/leaflet.css" />
 <style>
 :root{--ink:#1c1f24;--sub:#3e4853;--muted:#5c6772;--line:#dfe3e8;--paper:#fff;--slide:#f4f6f8;--blue:#1d5fd0;--blue-soft:#e7f0fc;--red:#c62828;--prep:#2f8f5b;--leave:#cfe8f8;--leave-ink:#1a5f8a;--red-soft:#f8dede;--red-ink:#8d2424}
-*{box-sizing:border-box}html,body{margin:0;background:#d5d8de;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}main{padding:18px 0 28px}.slot{width:1440px;height:810px;margin:0 auto 18px}.slide{width:1440px;height:810px;padding:26px 32px 18px;background:var(--slide);transform-origin:top left;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;overflow:hidden}.kicker{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}h1{margin:4px 0 0;font-size:28px;line-height:1.25;font-weight:700}.lead{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--sub)}.stage{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px}.stage.wide-side{grid-template-columns:minmax(0,1fr) 380px}.stage.full{grid-template-columns:1fr}.panel{min-width:0;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.aside{min-height:0;display:flex;flex-direction:column;gap:10px}.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px 10px;min-height:0}.card h2{margin:0 0 8px;font-size:15px;line-height:1.35}.card p,.card li{font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all}.card p{margin:0 0 6px}.card ul{margin:0;padding:0 0 0 1.15em}.card li{margin:0 0 5px}.card li:last-child{margin-bottom:0}.card strong{font-weight:700}.card a{color:var(--blue);text-decoration:none;word-break:break-all}.months{display:grid;grid-template-columns:1fr 1fr;gap:12px}.month{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;min-width:0}.month h2{margin:0;font-size:17px}.month .cap{margin:2px 0 10px;font-size:12px;line-height:1.4;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:48px;gap:4px}.dow,.day{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}.dow{height:20px;font-size:12px;font-weight:700;color:var(--muted)}.dow.sun{color:var(--red)}.dow.sat{color:var(--blue)}.day{height:48px;border-radius:4px;font-size:17px;font-weight:500}.day.sun{color:var(--red)}.day.sat{color:var(--blue)}.day.blank{visibility:hidden}.day.oki,.day.fuji,.day.prep,.day.leave,.day.buf,.day.opt-a,.day.opt-b,.day.dead{font-weight:700}.day.oki{background:var(--blue);color:#fff}.day.fuji{background:var(--red);color:#fff}.day.prep{background:var(--prep);color:#fff}.day.leave{background:var(--leave);color:var(--leave-ink)}.day.buf{background:var(--red-soft);color:var(--red-ink)}.day.opt-a{background:#2f6f4e;color:#fff}.day.opt-b{background:#5b4d9a;color:#fff}.day.dead{color:var(--sub);box-shadow:inset 0 0 0 1.5px #8b949e}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:12px;color:var(--sub)}.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:2px;display:inline-block}.sw.oki{background:var(--blue)}.sw.fuji{background:var(--red)}.sw.prep{background:var(--prep)}.sw.leave{background:var(--leave);box-shadow:inset 0 0 0 1px #9ec5dd}.sw.buf{background:var(--red-soft);box-shadow:inset 0 0 0 1px #e3b4b4}.sw.dead{box-shadow:inset 0 0 0 1.5px #8b949e}.sw.opt-a{background:#2f6f4e}.sw.opt-b{background:#5b4d9a}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{padding:8px 9px;text-align:left;font-size:13.5px;line-height:1.4;border-bottom:1px solid var(--line);vertical-align:top;word-break:keep-all}th{font-size:12px;font-weight:700;color:var(--sub);background:#eef1f4}th span,td .sub{display:block;font-weight:400;color:var(--muted);font-size:11px;line-height:1.3}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}td.name{font-weight:700}tr.pick td{background:var(--blue-soft)}tr.ref td{background:#f3f4f6;color:var(--sub)}tr.ref td.name{font-weight:700;color:var(--sub)}.badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:var(--blue);color:#fff;font-size:11px;font-weight:700}.badge.ref{background:#8a93a0}.badge.prep{background:var(--prep)}.routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}.route{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff}.route.best{border-color:#9bb8e8;background:var(--blue-soft)}.route h3{margin:0 0 4px;font-size:16px}.route .tag{display:inline-block;margin-bottom:8px;font-size:11px;font-weight:700;color:var(--blue)}.route p{margin:0;font-size:13px;line-height:1.5;word-break:keep-all}.pricehead{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.pricehead .big{font-size:22px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.1}.pricehead .big span{display:block;font-size:12px;font-weight:700;color:var(--muted)}.split-main{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;min-height:0}footer{font-size:12px;line-height:1.45;color:var(--muted)}body.shot{background:var(--slide)}body.shot main{padding:0}body.shot .slot{margin:0}
+*{box-sizing:border-box}html,body{margin:0;background:#d5d8de;color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}main{padding:18px 0 28px}.slot{width:1440px;height:810px;margin:0 auto 18px}.slide{width:1440px;height:810px;padding:24px 30px 16px;background:var(--slide);transform-origin:top left;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;overflow:hidden}.kicker{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}h1{margin:4px 0 0;font-size:26px;line-height:1.25;font-weight:700}.lead{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--sub)}.stage{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px}.stage.full{grid-template-columns:1fr}.panel{min-width:0;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}.aside{min-height:0;display:flex;flex-direction:column;gap:10px}.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px 10px;min-height:0}.card h2{margin:0 0 8px;font-size:15px;line-height:1.35}.card p,.card li{font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all}.card p{margin:0 0 6px}.card ul{margin:0;padding:0 0 0 1.15em}.card li{margin:0 0 5px}.card li:last-child{margin-bottom:0}.card strong{font-weight:700}.card a{color:var(--blue);text-decoration:none;word-break:break-all}.months{display:grid;grid-template-columns:1fr 1fr;gap:12px}.month{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;min-width:0}.month h2{margin:0;font-size:17px}.month .cap{margin:2px 0 10px;font-size:12px;line-height:1.4;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:48px;gap:4px}.dow,.day{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}.dow{height:20px;font-size:12px;font-weight:700;color:var(--muted)}.dow.sun{color:var(--red)}.dow.sat{color:var(--blue)}.day{height:48px;border-radius:4px;font-size:17px;font-weight:500}.day.sun{color:var(--red)}.day.sat{color:var(--blue)}.day.blank{visibility:hidden}.day.oki,.day.fuji,.day.prep,.day.leave,.day.buf,.day.opt-a,.day.opt-b,.day.dead{font-weight:700}.day.oki{background:var(--blue);color:#fff}.day.fuji{background:var(--red);color:#fff}.day.prep{background:var(--prep);color:#fff}.day.leave{background:var(--leave);color:var(--leave-ink)}.day.buf{background:var(--red-soft);color:var(--red-ink)}.day.opt-a{background:var(--blue);color:#fff}.day.opt-b{background:var(--red);color:#fff}.day.dead{color:var(--sub);box-shadow:inset 0 0 0 1.5px #8b949e}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:12px;color:var(--sub)}.legend span{display:inline-flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:2px;display:inline-block}.sw.oki,.sw.opt-a{background:var(--blue)}.sw.fuji,.sw.opt-b{background:var(--red)}.sw.prep{background:var(--prep)}.sw.leave{background:var(--leave);box-shadow:inset 0 0 0 1px #9ec5dd}.sw.buf{background:var(--red-soft);box-shadow:inset 0 0 0 1px #e3b4b4}.sw.dead{box-shadow:inset 0 0 0 1.5px #8b949e}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{padding:7px 8px;text-align:left;font-size:13px;line-height:1.35;border-bottom:1px solid var(--line);vertical-align:middle;word-break:keep-all}th{font-size:11.5px;font-weight:700;color:var(--sub);background:#eef1f4}th span,td .sub{display:block;font-weight:400;color:var(--muted);font-size:10.5px;line-height:1.25}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.name{font-weight:700;white-space:nowrap}td.fit{white-space:nowrap}tr.pick td{background:var(--blue-soft)}tr.ref td{background:#f3f4f6;color:var(--sub)}tr.ref td.name{font-weight:700;color:var(--sub)}.badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:var(--blue);color:#fff;font-size:11px;font-weight:700}.badge.ref{background:#8a93a0}.badge.prep{background:var(--prep)}.pricehead{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}.pricehead .big{font-size:20px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.1}.pricehead .big span{display:block;font-size:11px;font-weight:700;color:var(--muted)}.routes-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--ink)}.routes-note strong{font-weight:700}.routes-note p{margin:0 0 4px}.routes-note p:last-child{margin:0}.split-air{display:grid;grid-template-columns:1.05fr .95fr;gap:12px;min-height:0}.air-body{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0;flex:1}#air-map{width:100%;height:100%;min-height:280px;border-radius:6px;border:1px solid var(--line)}.map-cap{margin:6px 0 0;font-size:11px;line-height:1.4;color:var(--muted)}.leaflet-container{font:12px/1.4 "Noto Sans JP",sans-serif}.pin-shop,.pin-stay{background:transparent;border:0}.pin-shop span,.pin-stay span{display:inline-block;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}.pin-stay span{background:var(--red)}.pin-shop span{background:var(--blue)}footer{font-size:12px;line-height:1.45;color:var(--muted)}body.shot{background:var(--slide)}body.shot main{padding:0}body.shot .slot{margin:0}
 </style>
 </head>
 <body>
@@ -18,16 +19,16 @@
 <!-- 1 -->
 <div class="slot"><article class="slide" id="s1">
 <header>
-<div class="kicker"><span>1 / 5</span><span>同期8人 · 2027年夏</span></div>
+<div class="kicker"><span>1 / 4</span><span>同期8人 · 2027年夏</span></div>
 <h1>結論：本命は沖縄 7/17〜19、お盆は富士 8/14〜15</h1>
-<p class="lead">沖縄は7月17日（土）〜19日（月）。富士は8月14日（土）泊・15日（日）下山。前哨は富士の直前、7月31日と8月7日。</p>
+<p class="lead">沖縄は7月17日（土）〜19日（月）。富士は8月14日（土）泊・15日（日）下山。練習登山は富士直前の7月31日と8月7日。</p>
 </header>
 <div class="stage">
 <div style="min-width:0;min-height:0;display:flex;flex-direction:column">
 <div class="months">
 <section class="month">
 <h2>7月</h2>
-<p class="cap">本命の沖縄。月末に前哨①</p>
+<p class="cap">本命の沖縄。月末に練習登山①</p>
 <div class="grid">
 <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
 <span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day sat">3</span>
@@ -39,7 +40,7 @@
 </section>
 <section class="month">
 <h2>8月</h2>
-<p class="cap">前哨②のあと、お盆の土日に富士</p>
+<p class="cap">練習登山②のあと、お盆の土日に富士</p>
 <div class="grid">
 <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
 <span class="day sun">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day sat prep">7</span>
@@ -53,7 +54,7 @@
 <div class="legend">
 <span><i class="sw oki"></i>沖縄 7/17〜19</span>
 <span><i class="sw leave"></i>有給候補 7/16・20</span>
-<span><i class="sw prep"></i>前哨 7/31・8/7</span>
+<span><i class="sw prep"></i>富士前の練習登山 7/31・8/7</span>
 <span><i class="sw fuji"></i>富士 8/14泊・15下山</span>
 <span><i class="sw buf"></i>お盆バッファ 8/13・16</span>
 <span><i class="sw dead"></i>山の日 8/11</span>
@@ -65,7 +66,7 @@
 <ul>
 <li><strong>本命</strong> 沖縄 7/17（土）〜19（月）。<br>海の日の3連休。有給なしで全員が動ける。</li>
 <li><strong>お盆</strong> 富士 8/14（土）〜15（日）。<br>山小屋1泊なら土日で足りる。</li>
-<li><strong>前哨</strong> 7/31 赤岳、8/7 仙丈ヶ岳。<br>富士の直前2週で脚を作る。</li>
+<li><strong>練習登山</strong> 7/31 赤岳、8/7 仙丈ヶ岳。<br>富士の直前2週で脚を作る。</li>
 <li>7/16・20は社会人組が有給を<br>取れるなら前後に伸ばす日。</li>
 </ul>
 </section>
@@ -80,20 +81,20 @@
 </section>
 </aside>
 </div>
-<footer>祝日は国立天文台「令和9年（2027）暦要項」。前哨は6月ではなく、富士直前の7/31・8/7に置いた。</footer>
+<footer>祝日は国立天文台「令和9年（2027）暦要項」。練習登山は6月ではなく、富士直前の7/31・8/7に置いた。</footer>
 </article></div>
 
 <!-- 2 -->
 <div class="slot"><article class="slide" id="s2">
 <header>
-<div class="kicker"><span>2 / 5</span><span>前哨 · マトリクス · 車</span></div>
-<h1>前哨は7/31 赤岳と8/7 仙丈ヶ岳。登った山は参考に末尾へ</h1>
+<div class="kicker"><span>2 / 4</span><span>練習登山 · マトリクス · 車</span></div>
+<h1>練習登山は7/31 赤岳と8/7 仙丈ヶ岳。登った山は参考に末尾へ</h1>
 <p class="lead">木曽駒ヶ岳と瑞牆山まで登れている。足すのは標高と岩場。所要時間は東京起点の車の目安。</p>
 </header>
 <div class="stage full">
 <div class="panel">
 <table>
-<colgroup><col style="width:150px"/><col style="width:90px"/><col style="width:150px"/><col style="width:150px"/><col/></colgroup>
+<colgroup><col style="width:150px"/><col style="width:90px"/><col style="width:160px"/><col style="width:150px"/><col/></colgroup>
 <thead><tr>
 <th>山の名前</th><th class="num">標高</th>
 <th>東京からの所要時間<span>車での目安</span></th>
@@ -104,87 +105,59 @@
 <tr class="pick"><td class="name">仙丈ヶ岳<span class="badge prep">8/7</span></td><td class="num">3,033m</td><td>約3.5〜4時間<br><span class="sub">中央道→戸台／北沢峠方面</span></td><td>約7.5時間<br><span class="sub">北沢峠往復</span></td><td>採用。富士1週前。3,000mの高所慣れ。夜発向き。</td></tr>
 <tr><td class="name">北岳</td><td class="num">3,193m</td><td>約3〜3.5時間<br><span class="sub">駐車場まで＋シャトル</span></td><td>約8時間15分</td><td>仙丈と入れ替え可。林道はマイカー規制あり。</td></tr>
 <tr><td class="name">金峰山</td><td class="num">2,599m</td><td>約2.5時間<br><span class="sub">中央道→瑞牆山荘</span></td><td>約6〜7時間</td><td>赤岳の予備。夜発日帰りが読みやすい。</td></tr>
-<tr><td class="name">甲斐駒ヶ岳</td><td class="num">2,967m</td><td>約2.5〜3時間<br><span class="sub">中央道→尾白方面</span></td><td>日帰り不可寄り<br><span class="sub">黒戸尾根は10時間超</span></td><td>見送り。標高は近いが、前哨には重い。</td></tr>
+<tr><td class="name">甲斐駒ヶ岳</td><td class="num">2,967m</td><td>約2.5〜3時間<br><span class="sub">中央道→尾白方面</span></td><td>日帰り不可寄り<br><span class="sub">黒戸尾根は10時間超</span></td><td>見送り。標高は近いが、練習登山には重い。</td></tr>
 <tr class="ref"><td class="name">木曽駒ヶ岳<span class="badge ref">参考</span></td><td class="num">2,956m</td><td>約3.5時間<br><span class="sub">中央道→駒ヶ根／しらび平</span></td><td>約3.5時間<br><span class="sub">千畳敷往復</span></td><td>登頂済み。実力の基準。</td></tr>
 <tr class="ref"><td class="name">瑞牆山<span class="badge ref">参考</span></td><td class="num">2,230m</td><td>約2.5時間<br><span class="sub">中央道→瑞牆山荘</span></td><td>約5時間</td><td>登頂済み。岩場の基準。</td></tr>
 </tbody>
 </table>
+<p style="margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink)">※夜発の運転に関しては水嶋くんと合意済みだから再度確認予定</p>
 </div>
 </div>
-<footer>所要時間は東京起点の車の目安（渋滞なし）。登山時間は休憩を含まないコースタイム。仙丈ヶ岳は北沢峠往復。林道・マイカー規制は年によるので出発前に確認する。</footer>
+<footer>所要時間は東京起点の車の目安（渋滞なし）。登山時間は休憩を含まないコースタイム。林道・マイカー規制は年によるので出発前に確認する。</footer>
 </article></div>
 
-<!-- 3 routes -->
+<!-- 3 hut + routes note -->
 <div class="slot"><article class="slide" id="s3">
 <header>
-<div class="kicker"><span>3 / 5</span><span>富士山 · 4ルート</span></div>
-<h1>登る道は吉田ルート。集まりやすさと小屋の選択肢が最大</h1>
-<p class="lead">まずルートを決める。次のページで、その上の山小屋を比べる。</p>
-</header>
-<div class="stage wide-side">
-<div class="routes">
-<section class="route best"><h3>吉田ルート（山梨）</h3><div class="tag">8人の第一候補</div><p>五合目までバスが一番多い。山小屋の数も最多。初心者〜中級の団体向き。通行予約と人数上限がある。八合目で須走と合流する。</p></section>
-<section class="route"><h3>須走ルート（静岡）</h3><div class="tag">空いている日がある</div><p>吉田より混雑が少ないことが多い。八合目で吉田と合流するので、上位の小屋は共用。情報と便は吉田より少なめ。</p></section>
-<section class="route"><h3>富士宮ルート（静岡）</h3><div class="tag">距離は短い</div><p>山頂までの歩行距離は短いが、傾斜がきつい。開山は吉田より遅れる年がある。小屋は少なめ。初回の8人団体向きではない。</p></section>
-<section class="route"><h3>御殿場ルート（静岡）</h3><div class="tag">経験者向け</div><p>一番長い。砂走りの下山がきつい。小屋も少なく、初めての富士には向かない。今回は候補から外す。</p></section>
-</div>
-<aside class="aside">
-<section class="card">
-<h2>なぜ吉田か</h2>
-<ul>
-<li>8人で揃えるなら、アクセスと<br>山小屋の選択肢が一番大きい。</li>
-<li>初めての富士でも情報が揃う。</li>
-<li>代わりに混雑と通行予約がある。<br>山小屋を取れば時間規制も通れる。</li>
-</ul>
-</section>
-<section class="card">
-<h2>次のページ</h2>
-<ul>
-<li>吉田ルート上の山小屋を、<br>一人あたりの値段で比べる。</li>
-<li>第一候補は本八合目トモエ館。</li>
-</ul>
-</section>
-</aside>
-</div>
-<footer>開山は例年7月上旬〜9/10。吉田・須走は7/1前後、富士宮・御殿場は7/10前後になる年がある。</footer>
-</article></div>
-
-<!-- 4 hut matrix -->
-<div class="slot"><article class="slide" id="s4">
-<header>
-<div class="kicker"><span>4 / 5</span><span>吉田ルート · 山小屋マトリクス</span></div>
+<div class="kicker"><span>3 / 4</span><span>吉田ルート · 山小屋</span></div>
 <h1>山小屋は本八合目トモエ館。一人15,500円</h1>
 <p class="lead">土曜・1泊2食の一人あたり。通行料4,000円は別。金額は2026年の公式で、2027年は予約開始時に確定する。</p>
 </header>
-<div class="stage wide-side">
+<div class="stage">
 <div class="panel">
 <table>
 <colgroup>
-<col style="width:150px"/><col style="width:70px"/><col style="width:90px"/><col style="width:90px"/><col style="width:95px"/><col style="width:110px"/><col/>
+<col style="width:168px"/><col style="width:72px"/><col style="width:88px"/><col style="width:88px"/><col style="width:92px"/><col style="width:108px"/><col/>
 </colgroup>
 <thead>
 <tr>
 <th>小屋</th>
 <th class="num">標高</th>
-<th class="num">一人あたり<span>土曜・円</span></th>
-<th class="num">通行料込み<span>円 / 人</span></th>
+<th class="num">一人<span>土曜・円</span></th>
+<th class="num">通行料込<span>円/人</span></th>
 <th class="num">8人分<span>宿泊・円</span></th>
 <th>予約開始<span>2026実績</span></th>
 <th>設備</th>
 </tr>
 </thead>
 <tbody>
-<tr><td class="name">七合目トモエ館</td><td class="num">2,740m</td><td class="num">14,000</td><td class="num">18,000</td><td class="num">112,000</td><td>5/11 0:00</td><td>全室個室。翌朝が長い</td></tr>
-<tr><td class="name">富士山ホテル</td><td class="num">3,400m</td><td class="num">14,500</td><td class="num">18,500</td><td class="num">116,000</td><td>5/10頃</td><td>大部屋。定員に余裕</td></tr>
-<tr class="pick"><td class="name">本八合目トモエ館<span class="badge">推奨</span></td><td class="num">3,400m</td><td class="num">15,500</td><td class="num">19,500</td><td class="num">124,000</td><td>5/11 0:00</td><td>全室個室。山頂まで1.5時間</td></tr>
-<tr><td class="name">御来光館</td><td class="num">3,450m</td><td class="num">16,000</td><td class="num">20,000</td><td class="num">128,000</td><td>5/11 12:00</td><td>相部屋。山頂に一番近い</td></tr>
-<tr><td class="name">太子舘</td><td class="num">3,100m</td><td class="num">16,500</td><td class="num">20,500</td><td class="num">132,000</td><td>5/11〜14</td><td>仕切り付き。取消は申込時5%</td></tr>
-<tr><td class="name">蓬莱館</td><td class="num">3,150m</td><td class="num">17,000</td><td class="num">21,000</td><td class="num">136,000</td><td>5/12 9:00</td><td>ドミトリー。窓付は18,000円</td></tr>
-<tr><td class="name">元祖室</td><td class="num">3,250m</td><td class="num">17,000</td><td class="num">21,000</td><td class="num">136,000</td><td>5/16 10:00</td><td>相部屋。取消は申込時5%</td></tr>
-<tr><td class="name">白雲荘</td><td class="num">3,200m</td><td class="num">17,600</td><td class="num">21,600</td><td class="num">140,800</td><td>5/1 9:30</td><td>カーテン付き。開始が一番早い</td></tr>
-<tr><td class="name">東洋館</td><td class="num">3,000m</td><td class="num">18,700</td><td class="num">22,700</td><td class="num">149,600</td><td>5月中旬</td><td>4人個室。室料を4人で割る</td></tr>
+<tr><td class="name">七合目トモエ館</td><td class="num">2,740m</td><td class="num">14,000</td><td class="num">18,000</td><td class="num">112,000</td><td class="fit">5/11 0:00</td><td class="fit">全室個室。翌朝が長い</td></tr>
+<tr><td class="name">富士山ホテル</td><td class="num">3,400m</td><td class="num">14,500</td><td class="num">18,500</td><td class="num">116,000</td><td class="fit">5/10頃</td><td class="fit">大部屋。定員に余裕</td></tr>
+<tr class="pick"><td class="name">本八合目トモエ館<span class="badge">推奨</span></td><td class="num">3,400m</td><td class="num">15,500</td><td class="num">19,500</td><td class="num">124,000</td><td class="fit">5/11 0:00</td><td class="fit">全室個室。山頂1.5時間</td></tr>
+<tr><td class="name">御来光館</td><td class="num">3,450m</td><td class="num">16,000</td><td class="num">20,000</td><td class="num">128,000</td><td class="fit">5/11 12:00</td><td class="fit">相部屋。山頂に一番近い</td></tr>
+<tr><td class="name">太子舘</td><td class="num">3,100m</td><td class="num">16,500</td><td class="num">20,500</td><td class="num">132,000</td><td class="fit">5/11〜14</td><td class="fit">仕切り付き。取消5%</td></tr>
+<tr><td class="name">蓬莱館</td><td class="num">3,150m</td><td class="num">17,000</td><td class="num">21,000</td><td class="num">136,000</td><td class="fit">5/12 9:00</td><td class="fit">ドミトリー</td></tr>
+<tr><td class="name">元祖室</td><td class="num">3,250m</td><td class="num">17,000</td><td class="num">21,000</td><td class="num">136,000</td><td class="fit">5/16 10:00</td><td class="fit">相部屋。取消5%</td></tr>
+<tr><td class="name">白雲荘</td><td class="num">3,200m</td><td class="num">17,600</td><td class="num">21,600</td><td class="num">140,800</td><td class="fit">5/1 9:30</td><td class="fit">開始が一番早い</td></tr>
+<tr><td class="name">東洋館</td><td class="num">3,000m</td><td class="num">18,700</td><td class="num">22,700</td><td class="num">149,600</td><td class="fit">5月中旬</td><td class="fit">4人個室。室料÷4</td></tr>
 </tbody>
 </table>
+<div class="routes-note">
+<p><strong>ルート：</strong>登る道は<strong>吉田</strong>。バスと小屋の選択肢が最大で、8人の初富士に向く。</p>
+<p><strong>須走：</strong>吉田より空く日がある。八合目で吉田と合流し、上位小屋は共用。</p>
+<p><strong>富士宮：</strong>距離は短いが傾斜がきつい。小屋が少なく、初回の8人団体向きではない。</p>
+<p><strong>御殿場：</strong>一番長く砂走りがきつい。経験者向け。今回は外す。</p>
+</div>
 </div>
 <aside class="aside">
 <section class="card">
@@ -213,24 +186,30 @@
 <footer>料金は2026年公式の土曜・1泊2食・税込。東洋館の一人あたりは4人個室を定員どおり割った額。山小屋予約と通行料予約は別。</footer>
 </article></div>
 
-<!-- 5 -->
-<div class="slot"><article class="slide" id="s5">
+<!-- 4 airbnb + snow -->
+<div class="slot"><article class="slide" id="s4">
 <header>
-<div class="kicker"><span>5 / 5</span><span>エアビ確定 · スノボは要相談</span></div>
+<div class="kicker"><span>4 / 4</span><span>エアビ確定 · スノボは要相談</span></div>
 <h1>年末のエアビは確定。スノボは2月の祝日週をどっちにするか</h1>
-<p class="lead">エアビは京成小岩の一軒家で確定。スノボで決めるのは、2/11週か2/23週かだけ。</p>
+<p class="lead">エアビは京成小岩の一軒家。スノボで決めるのは、2/11週か2/23週かだけ。</p>
 </header>
 <div class="stage">
-<div class="split-main">
-<section class="card" style="min-height:0;display:flex;flex-direction:column">
+<div class="split-air">
+<section class="card" style="min-height:0;display:flex;flex-direction:column;padding-bottom:8px">
 <h2>年末エアビ · 確定</h2>
 <p><a href="https://www.airbnb.jp/rooms/1762871814473268650?unique_share_id=cb790c80-18b8-46ab-817c-5a71abc34e48&viralityEntryPoint=1&s=76" target="_blank" rel="noopener">Airbnb · 江戸川区の一軒家（最大10名）</a></p>
-<ul>
-<li><strong>最寄駅</strong> 京成小岩駅 徒歩約2分。<br>成田・羽田へ乗り換えなし。</li>
-<li><strong>チェックイン</strong> 16:00。<br>チェックアウト 10:00。</li>
-<li><strong>買い物</strong> 駅徒歩1分圏にスーパーとコンビニがある。<br>アタック京成小岩駅前、グルメシティ、<br>ローソンストア100、ファミマなど。</li>
-<li>90㎡・最大10名。100インチシアターあり。<br>コインランドリーも徒歩すぐ。</li>
+<div class="air-body">
+<ul style="margin:0;padding:0 0 0 1.15em">
+<li><strong>最寄駅</strong> 京成小岩 徒歩約2分</li>
+<li><strong>チェックイン</strong> 16:00<br>アウト 10:00</li>
+<li><strong>買い物</strong> 駅徒歩1分圏に<br>スーパー／コンビニあり</li>
+<li>90㎡・最大10名<br>シアターあり</li>
 </ul>
+<div style="min-height:0;display:flex;flex-direction:column">
+<div id="air-map"></div>
+<p class="map-cap">赤＝宿（駅徒歩約2分）／青＝スーパー・コンビニ</p>
+</div>
+</div>
 </section>
 <section class="month" style="min-height:0">
 <h2>2027年2月</h2>
@@ -238,14 +217,15 @@
 <div class="grid">
 <span class="dow sun">日</span><span class="dow">月</span><span class="dow">火</span><span class="dow">水</span><span class="dow">木</span><span class="dow">金</span><span class="dow sat">土</span>
 <span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day sat">6</span>
-<span class="day sun">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day dead">11</span><span class="day">12</span><span class="day sat opt-a">13</span>
+<span class="day sun">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day dead">11</span><span class="day leave">12</span><span class="day sat opt-a">13</span>
 <span class="day sun opt-a">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day sat opt-b">20</span>
-<span class="day sun opt-b">21</span><span class="day">22</span><span class="day dead">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day sat">27</span>
+<span class="day sun opt-b">21</span><span class="day leave">22</span><span class="day dead">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day sat">27</span>
 <span class="day sun">28</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span>
 </div>
 <div class="legend" style="margin-top:12px">
 <span><i class="sw opt-a"></i>案A 2/13〜14（建国記念の日週）</span>
 <span><i class="sw opt-b"></i>案B 2/20〜21（天皇誕生日週）</span>
+<span><i class="sw leave"></i>有給候補 2/12・22</span>
 <span><i class="sw dead"></i>祝日 2/11・23</span>
 </div>
 </section>
@@ -255,8 +235,8 @@
 <h2>スノボで決めること</h2>
 <ul>
 <li>相談内容は1つだけ。<br><strong>案Aか案Bか。</strong></li>
-<li><strong>案A</strong> 2/13（土）〜14（日）。<br>祝日は2/11（木）。有給が取れる人は<br>11〜14の4連休にできる。</li>
-<li><strong>案B</strong> 2/20（土）〜21（日）。<br>祝日は2/23（火）。有給が取れる人は<br>20〜23の4連休にできる。</li>
+<li><strong>案A</strong> 2/13（土）〜14（日）。<br>祝日は2/11（木）。有給なら<br>12を足して11〜14。</li>
+<li><strong>案B</strong> 2/20（土）〜21（日）。<br>祝日は2/23（火）。有給なら<br>22を足して20〜23。</li>
 <li>有給なしなら、どちらも<br>金の夜発〜日帰りの1泊。</li>
 </ul>
 </section>
@@ -270,12 +250,56 @@
 </section>
 </aside>
 </div>
-<footer>エアビは掲載文と周辺店舗情報に基づく。チェックイン16:00はホスト記載。スノボの祝日は国立天文台の暦要項。</footer>
+<footer>エアビ位置は京成小岩駅徒歩約2分の目安。店舗位置は公開地図情報に基づく。チェックイン16:00はホスト記載。</footer>
 </article></div>
 
 </main>
+<script src="vendor/leaflet.js"></script>
 <script>
-(function(){var only=new URLSearchParams(location.search).get("slide");var slots=[].slice.call(document.querySelectorAll(".slot"));if(only){slots.forEach(function(slot,i){if(String(i+1)!==only)slot.remove()});document.body.classList.add("shot");return}function fit(){var pad=24,scale=Math.min((window.innerWidth-pad)/1440,(window.innerHeight-pad)/810);scale=Math.max(.55,Math.min(scale,1.35));document.querySelectorAll(".slot").forEach(function(slot){var slide=slot.querySelector(".slide");slide.style.transform="scale("+scale+")";slot.style.width=1440*scale+"px";slot.style.height=810*scale+"px"})}fit();window.addEventListener("resize",fit)})();
+(function(){
+  var only=new URLSearchParams(location.search).get("slide");
+  var slots=[].slice.call(document.querySelectorAll(".slot"));
+  if(only){
+    slots.forEach(function(slot,i){ if(String(i+1)!==only) slot.remove(); });
+    document.body.classList.add("shot");
+  }
+  function fit(){
+    var pad=24,scale=Math.min((window.innerWidth-pad)/1440,(window.innerHeight-pad)/810);
+    scale=Math.max(.55,Math.min(scale,1.35));
+    document.querySelectorAll(".slot").forEach(function(slot){
+      var slide=slot.querySelector(".slide");
+      slide.style.transform="scale("+scale+")";
+      slot.style.width=1440*scale+"px";
+      slot.style.height=810*scale+"px";
+    });
+  }
+  if(!only){ fit(); window.addEventListener("resize",fit); }
+
+  function labelIcon(text, cls){
+    return L.divIcon({
+      className: cls,
+      html: "<span>"+text+"</span>",
+      iconSize: null,
+      iconAnchor: [0, 0]
+    });
+  }
+  var mapEl=document.getElementById("air-map");
+  if(mapEl && window.L){
+    var map=L.map(mapEl,{zoomControl:false,attributionControl:true,dragging:true,scrollWheelZoom:false});
+    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{
+      maxZoom:18,
+      attribution:"地理院タイル"
+    }).addTo(map);
+    var stay=[35.74205,139.88415];
+    L.marker(stay,{icon:labelIcon("宿","pin-stay")}).addTo(map);
+    L.marker([35.74158,139.88398],{icon:labelIcon("アタック","pin-shop")}).addTo(map);
+    L.marker([35.74235,139.88455],{icon:labelIcon("グルメシティ","pin-shop")}).addTo(map);
+    L.marker([35.74205,139.88335],{icon:labelIcon("ローソン100","pin-shop")}).addTo(map);
+    L.marker([35.7422,139.8849],{icon:labelIcon("ファミマ","pin-shop")}).addTo(map);
+    map.setView(stay,16);
+    setTimeout(function(){ map.invalidateSize(); },80);
+  }
+})();
 </script>
 </body>
 </html>
