@@ -252,7 +252,7 @@
 </section>
 </aside>
 </div>
-<footer>エアビ位置は京成小岩駅徒歩約2分の目安。店舗位置は公開地図情報に基づく。地図はOpenStreetMap / CARTO。チェックイン16:00はホスト記載。</footer>
+<footer>エアビ位置は京成小岩駅徒歩約2分の目安。店舗位置は公開地図情報に基づく。地図はOpenStreetMap Japan（APIキー不要）。チェックイン16:00はホスト記載。</footer>
 </article></div>
 
 </main>
@@ -288,10 +288,9 @@
   var mapEl=document.getElementById("air-map");
   if(mapEl && window.L){
     var map=L.map(mapEl,{zoomControl:false,attributionControl:true,dragging:true,scrollWheelZoom:false});
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{
+    L.tileLayer("https://tile.openstreetmap.jp/styles/osm-bright-ja/{z}/{x}/{y}.png",{
       maxZoom:19,
-      subdomains:"abcd",
-      attribution:"© OpenStreetMap © CARTO"
+      attribution:"© OpenStreetMap Japan"
     }).addTo(map);
     var stay=[35.74205,139.88415];
     L.marker(stay,{icon:labelIcon("宿","pin-stay")}).addTo(map);
